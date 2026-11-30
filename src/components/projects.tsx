@@ -1,17 +1,109 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import rubik from '../../public/projects/rubik.png';
-import irc from '../../public/projects/irc.png';
-import schreiber from '../../public/projects/schreiber.png';
+import tummy from '../../public/projects/tummy.png';
+import tkwii from '../../public/projects/tkwii.png';
 import ExternalLink from './external-link';
 
 export default function Projects() {
   return (
     <div className="mt-6 space-y-8">
-      <h2 className="text-2xl font-semibold mb-4 dark:text-white">Projects</h2>
+      <h2 className="text-2xl font-semibold tracking-tight mb-4 dark:text-white">Projects</h2>
+
+      {/* Tummy */}
+      <div className="flex flex-col md:flex-row space-x-0 md:space-x-8 space-y-8 md:space-y-0 items-center shadow-xs border border-gray-200 dark:border-[#333333] rounded-xl p-5 sm:p-6 bg-white/60 dark:bg-white/[0.03] transition-colors hover:border-sky-300 dark:hover:border-sky-800">
+        {/* Picture */}
+        <div className="basis-1/3 w-1/2">
+          <Image
+            src={tummy}
+            alt="Screenshot of the Tummy iOS app"
+            placeholder="blur"
+            className="rounded-lg"
+          />
+        </div>
+
+        {/* Description */}
+        <div className="basis-2/3">
+          <h4 className="text-lg font-medium mb-3 dark:text-white">Tummy</h4>
+          <div className="prose dark:prose-invert">
+            <p>
+              A native iOS app for ranking restaurants, bars, cafes, and dessert spots with friends.
+              Instead of picking a score, you answer a few &ldquo;Which did you like more?&rdquo;
+              comparisons, and each place&apos;s score comes from its rank on a bell curve, so a 10
+              actually means something. Built with SwiftUI, MapKit, and Supabase.
+            </p>
+
+            {/* Code Link */}
+            <Link
+              href="https://github.com/Arvonit/tummy"
+              className="inline-flex items-center space-x-1">
+              <span>Code</span>
+              <ExternalLink />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Torch Kart Wii */}
+      <div className="flex flex-col md:flex-row space-x-0 md:space-x-8 space-y-8 md:space-y-0 items-center shadow-xs border border-gray-200 dark:border-[#333333] rounded-xl p-5 sm:p-6 bg-white/60 dark:bg-white/[0.03] transition-colors hover:border-sky-300 dark:hover:border-sky-800">
+        {/* Picture */}
+        <div className="basis-1/3 w-1/2">
+          <Image
+            src={tkwii}
+            alt="Torch Kart Wii driving in Mario Kart Wii on the Dolphin emulator"
+            placeholder="blur"
+            className="rounded-lg"
+          />
+        </div>
+
+        {/* Description */}
+        <div className="basis-2/3">
+          <h4 className="text-lg font-medium mb-3 dark:text-white">Torch Kart Wii</h4>
+          <div className="prose dark:prose-invert">
+            <p>
+              A bot that plays Mario Kart Wii on the Dolphin emulator. It&apos;s a CNN based on
+              NVIDIA&apos;s end-to-end self-driving model, trained in PyTorch on my own recorded
+              gameplay, that reads live screen captures and outputs steering in real time. Inspired
+              by Kevin Hughes&apos;{' '}
+              <Link href="https://github.com/kevinhughes27/TensorKart">TensorKart</Link>.
+            </p>
+
+            {/* Code Link */}
+            <Link
+              href="https://github.com/Arvonit/tkwii"
+              className="inline-flex items-center space-x-1">
+              <span>Code</span>
+              <ExternalLink />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* sqlfs */}
+      <div className="flex flex-col md:flex-row space-x-0 md:space-x-8 space-y-8 md:space-y-0 items-center shadow-xs border border-gray-200 dark:border-[#333333] rounded-xl p-5 sm:p-6 bg-white/60 dark:bg-white/[0.03] transition-colors hover:border-sky-300 dark:hover:border-sky-800">
+        {/* Description */}
+        <div>
+          <h4 className="text-lg font-medium mb-3 dark:text-white">sqlfs</h4>
+          <div className="prose dark:prose-invert">
+            <p>
+              A user-space filesystem that stores every file, folder, and symlink in a single SQLite
+              database. Written in C++26 against libfuse&apos;s low-level API, it mounts on macOS
+              through macFUSE&apos;s FSKit backend with no kernel extension.
+            </p>
+
+            {/* Code Link */}
+            <Link
+              href="https://github.com/Arvonit/sqlfs"
+              className="inline-flex items-center space-x-1">
+              <span>Code</span>
+              <ExternalLink />
+            </Link>
+          </div>
+        </div>
+      </div>
 
       {/* Rubik's Cube Solver */}
-      <div className="flex flex-col md:flex-row space-x-0 md:space-x-8 space-y-8 md:space-y-0 items-center shadow-xs border border-gray-200 dark:border-[#333333] rounded-lg p-5 sm:p-6">
+      <div className="flex flex-col md:flex-row space-x-0 md:space-x-8 space-y-8 md:space-y-0 items-center shadow-xs border border-gray-200 dark:border-[#333333] rounded-xl p-5 sm:p-6 bg-white/60 dark:bg-white/[0.03] transition-colors hover:border-sky-300 dark:hover:border-sky-800">
         {/* Picture */}
         <div className="basis-1/3 w-1/2">
           <Image
@@ -53,75 +145,6 @@ export default function Projects() {
                 <ExternalLink />
               </Link>
             </div>
-          </div>
-        </div>
-      </div>
-
-      {/* IRC Client/Server */}
-      <div className="flex flex-col md:flex-row space-x-0 md:space-x-8 space-y-8 md:space-y-0 items-center shadow-xs border border-gray-200 dark:border-[#333333] rounded-lg p-5 sm:p-6">
-        {/* Picture */}
-        <div className="basis-1/3 w-1/2">
-          <Image
-            src={irc}
-            alt="A text conversation between different users using the client of my IRC app"
-            placeholder="blur"
-            className="rounded-lg"
-          />
-        </div>
-
-        {/* Description */}
-        <div className="basis-2/3">
-          <h4 className="text-lg font-medium mb-3 dark:text-white">IRC Chat App</h4>
-          <div className="prose dark:prose-invert">
-            <p>
-              A multithreaded IRC client and server, written in C. The server supports direct
-              messages, distinct channels for specialized chat rooms, and server-wide nicknames. The
-              client implements these features, formats messages in a easy-to-read manner, and
-              converts more advanced commands into properly-formatted IRC messages (for servers that
-              support them).
-            </p>
-
-            {/* Code Link */}
-            <Link
-              href="https://github.com/Arvonit/irc"
-              className="inline-flex items-center space-x-1">
-              <span>Code</span>
-              <ExternalLink />
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Schreiber */}
-      <div className="flex flex-col md:flex-row space-x-0 md:space-x-8 space-y-8 md:space-y-0 items-center shadow-xs border border-gray-200 dark:border-[#333333] rounded-lg p-5 sm:p-6">
-        {/* Picture */}
-        <div className="basis-1/3 w-1/2">
-          <Image
-            src={schreiber}
-            alt="The home screen of Schreiber"
-            placeholder="blur"
-            className="rounded-lg"
-          />
-        </div>
-
-        {/* Description */}
-        <div className="basis-2/3">
-          <h4 className="text-lg font-medium mb-3 dark:text-white">Schreiber</h4>
-          <div className="prose dark:prose-invert">
-            <p>
-              A simple note-taking app for iOS written in Swift and UIKit. Users can create, modify,
-              and delete notes as well as organize those notes with folders. Folders can be given a
-              custom icon to easily differentiate them. The app uses CoreData to handle the storage
-              and retrieval of notes and associated folders.
-            </p>
-
-            {/* Code Link */}
-            <Link
-              href="https://github.com/Arvonit/Schreiber"
-              className="inline-flex items-center space-x-1">
-              <span>Code</span>
-              <ExternalLink />
-            </Link>
           </div>
         </div>
       </div>

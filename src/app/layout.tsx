@@ -26,7 +26,7 @@ interface Props {
 export default function RootLayout({ children }: Props) {
   return (
     <html lang="en" className={inter.className}>
-      <body className="dark:bg-neutral-900">{children}</body>
+      <body className="bg-cream dark:bg-charcoal">{children}</body>
     </html>
   );
 }

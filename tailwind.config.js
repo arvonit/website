@@ -9,6 +9,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      colors: {
+        cream: '#faf8f3',
+        charcoal: '#1c1c1e'
+      },
       typography: ({ theme }) => ({
         DEFAULT: {
           css: {
