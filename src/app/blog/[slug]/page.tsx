@@ -8,23 +8,25 @@ import rehypeImageSize from '../../../lib/rehype-image-size';
 import { Metadata } from 'next';
 
 interface Props {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = getPostFromSlug(params.slug);
+  const { slug } = await params;
+  const post = getPostFromSlug(slug);
   return {
     title: post.title,
     alternates: {
-      canonical: `/blog/${params.slug}`
+      canonical: `/blog/${slug}`
     }
   };
 }
 
-export default function BlogPost({ params }: Props) {
-  const post = getPostFromSlug(params.slug);
+export default async function BlogPost({ params }: Props) {
+  const { slug } = await params;
+  const post = getPostFromSlug(slug);
 
   return (
     <Layout>
@@ -50,8 +52,8 @@ export default function BlogPost({ params }: Props) {
               <Image
                 {...(props as ImageProps)}
                 alt={props.alt || 'Image'}
-                className="rounded-lg"
-                layout="responsive"
+                className="rounded-lg w-full h-auto"
+                sizes="100vw"
                 loading="lazy"
               />
             )

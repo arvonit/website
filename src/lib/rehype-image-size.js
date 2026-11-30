@@ -5,7 +5,8 @@
  * Requires:
  * - npm i image-size unist-util-visit
  */
-import getImageSize from 'image-size';
+import fs from 'fs';
+import { imageSize } from 'image-size';
 import { visit } from 'unist-util-visit';
 
 /**
@@ -22,7 +23,7 @@ export const rehypeImageSize = (options) => {
         return;
       }
       const imagePath = `${options?.root ?? ''}${node.properties.src}`;
-      const imageSize = getImageSize(imagePath);
+      const imageSize = imageSize(fs.readFileSync(imagePath));
       node.properties.width = imageSize.width;
       node.properties.height = imageSize.height;
     });
@@ -32,7 +33,7 @@ export const rehypeImageSize = (options) => {
     visit(tree, { type: 'mdxJsxFlowElement', name: 'Image' }, (node) => {
       const srcAttr = node.attributes?.find((attr) => attr.name === 'src');
       const imagePath = `${options?.root ?? ''}${srcAttr.value}`;
-      const imageSize = getImageSize(imagePath);
+      const imageSize = imageSize(fs.readFileSync(imagePath));
       const widthAttr = node.attributes?.find((attr) => attr.name === 'width');
       const heightAttr = node.attributes?.find((attr) => attr.name === 'height');
       if (widthAttr || heightAttr) {
