@@ -29,7 +29,7 @@ export default function Connect() {
             aria-label={link.label}
             title={link.label}
             className="text-muted transition-colors hover:text-accent">
-            <svg className="size-5.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="size-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d={link.icon} />
             </svg>
           </a>
