@@ -1,45 +1,38 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import me from '../../public/me-grad.jpeg';
+import me from '../../public/me.jpeg';
 
 export default function About() {
   return (
-    <div>
-      <h2 className="text-2xl font-semibold mb-4 dark:text-white">Welcome!</h2>
+    <section>
+      <h1 className="text-2xl font-bold tracking-tight">Welcome!</h1>
 
-      <div className="flex flex-col md:flex-row md:space-x-8 items-center">
-        <div className="basis-2/3 order-2 md:order-1 prose dark:prose-invert">
-          {/* Bio */}
+      <div className="mt-5 flex flex-col-reverse gap-8 sm:flex-row sm:items-start">
+        <div className="space-y-4 leading-7 text-muted">
           <p>
-            Hey, I&apos;m Arvind! I recently graduated from the University of Connecticut where I
-            studied Computer Science with a concentration in cybersecurity. In my free time, I like
-            to play the guitar, play tennis, watch TV, hang out, and occasionally{' '}
-            <Link href="/blog">write</Link>. Welcome to my home on the internet!
+            Hey, I&apos;m Arvind! I&apos;m a software engineer at Travelers, where I work on the
+            services behind insurance quoting. I studied Computer Science at the University of
+            Connecticut with a concentration in cybersecurity and did research on internet routing
+            security along the way.
           </p>
           <p>
-            In the past, I worked as a cybersecurity research assistant where I developed{' '}
-            <Link href="https://bgpy.engr.uconn.edu">BGPsy</Link>, an interactive web app to
-            simulate the Border Gateway Protocol. Last summer, I interned at Travelers where I
-            worked on an internal app portal for accessing different QlikSense dashboards using
-            React and AWS.
-          </p>
-          <p>
-            Below, I&apos;ve curated a selection of my best projects. Feel free to connect with me
-            on <Link href="https://www.linkedin.com/in/arvindkasiliya">LinkedIn</Link> and{' '}
-            <Link href="https://github.com/Arvonit">GitHub</Link>. I&apos;m always down to chat!
+            In my free time, I like to play the guitar, go on runs, watch TV, hang out, and
+            occasionally{' '}
+            <Link href="/blog" className="link">
+              write
+            </Link>
+            . Welcome to my home on the internet!
           </p>
         </div>
 
-        {/* Picture */}
-        <div className="basis-1/3 w-1/2 mb-8 md:mb-0 order-1 md:order-2">
-          <Image
-            src={me}
-            alt="Me standing outside after graduation in cap and gown"
-            className="rounded-lg"
-            placeholder="blur"
-          />
-        </div>
+        <Image
+          src={me}
+          alt="Me standing outside after graduation in cap and gown"
+          placeholder="blur"
+          preload
+          className="w-40 shrink-0 rounded-2xl sm:w-48"
+        />
       </div>
-    </div>
+    </section>
   );
 }

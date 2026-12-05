@@ -5,8 +5,11 @@
  * Requires:
  * - npm i image-size unist-util-visit
  */
-import getImageSize from 'image-size';
+import fs from 'fs';
+import { imageSize } from 'image-size';
 import { visit } from 'unist-util-visit';
+
+const getImageSize = (imagePath) => imageSize(fs.readFileSync(imagePath));
 
 /**
  * Analyze local MDX images and add `width` and `height` attributes to the

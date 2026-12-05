@@ -1,5 +1,4 @@
-import Header from '../components/header';
-import Divider from './divider';
+import Header from './header';
 
 interface Props {
   children: React.ReactNode;
@@ -7,11 +6,10 @@ interface Props {
 
 export default function Layout({ children }: Props) {
   return (
-    <main className="max-w-4xl mx-auto px-4 sm:px-8 md:px-16 lg:px-8 py-16">
+    <main className="mx-auto max-w-3xl px-6 py-12 sm:py-16">
       <Header />
-      <Divider />
 
-      {children}
+      <div className="mt-14 sm:mt-16">{children}</div>
     </main>
   );
 }

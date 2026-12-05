@@ -19,14 +19,27 @@ export const metadata: Metadata = {
   }
 };
 
+// Runs before the page paints, so a saved light or dark choice doesn't flash the system theme first
+const themeScript = `try {
+  const theme = localStorage.getItem('theme');
+  if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+} catch {}`;
+
 interface Props {
   children: React.ReactNode;
 }
 
 export default function RootLayout({ children }: Props) {
   return (
-    <html lang="en" className={inter.className}>
-      <body className="dark:bg-neutral-900">{children}</body>
+    // The script above sets data-theme before React loads, which React would otherwise flag
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        {children}
+        {/* {process.env.NODE_ENV === 'development' && <PaletteToggle />} */}
+      </body>
     </html>
   );
 }

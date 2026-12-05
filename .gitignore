@@ -37,3 +37,12 @@ yarn-error.log*
 # test blog posts
 posts/bar
 posts/foo
+
+public/me-alt.jpg
+public/me-grad-2.jpeg
+public/me-grad-orig.jpeg
+public/memoji.jpg
+public/projects/schreiber-ipad.png
+
+# scratch
+tmp/

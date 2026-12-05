@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import Layout from '../components/layout';
 
 export const metadata: Metadata = {
   title: 'Page not found'
@@ -7,16 +8,15 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="flex h-screen">
-      <div className="m-auto text-center">
-        <h1 className="text-5xl md:text-6xl font-semibold mb-2 dark:text-white">404</h1>
-        <p className="text-xl md:text-2xl mb-4 text-gray-700 dark:text-gray-300">Page not found.</p>
-        <Link href="/">
-          <button className="px-4 py-2 rounded-full font-semibold text-white bg-sky-600 hover:bg-sky-500 dark:bg-sky-500 dark:hover:bg-sky-400">
-            Go back home -&gt;
-          </button>
+    <Layout>
+      <h1 className="text-2xl font-bold tracking-tight">Page not found</h1>
+      <p className="mt-3 leading-7 text-muted">
+        This page doesn&apos;t exist or has moved.{' '}
+        <Link href="/" className="link">
+          Go back home
         </Link>
-      </div>
-    </main>
+        .
+      </p>
+    </Layout>
   );
 }
