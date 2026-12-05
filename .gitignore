@@ -34,6 +34,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 
+# next env
+next-env.d.ts
+
 # test blog posts
 posts/bar
 posts/foo
@@ -41,8 +44,12 @@ posts/foo
 public/me-alt.jpg
 public/me-grad-2.jpeg
 public/me-grad-orig.jpeg
+public/me-baby.jpg
+public/me-nyc.png
+public/me-nyc-2.png
 public/memoji.jpg
 public/projects/schreiber-ipad.png
 
 # scratch
 tmp/
+src/components/palette-toggle.tsx

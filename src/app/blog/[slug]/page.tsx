@@ -14,6 +14,10 @@ interface Props {
   }>;
 }
 
+// Only the slugs from generateStaticParams exist. Anything else, like /blog/test, gets the 404 page
+// instead of crashing while trying to read a markdown file that isn't there.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }));
 }
